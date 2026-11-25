@@ -23,3 +23,18 @@ Entry 1:
         );
         Purpose: I wanted to make sure I knew the way to indiicate a composite key for my table designs. 
 );
+
+
+
+Entry 2:
+
+Date: 11/22
+Query: For a project that wants to develop an Android app in python, with a supporting SQL database incorporated., which python packages and SQL option would be best.
+
+Platform: Claude
+Output: A whole lot, but mainly recommended Kivy or Beeware for the app side, and SQLLite for Database.
+Purpose: I wanted to identify the appropriate starting points for developing based on the needs of what I wanted to do.
+Notably, the SQLLite description seemed to imply it thought the SQL database would be local per user, which is not what is desired. So I asked 
+about if the SQL database is a central database that stores all users info. From there, it chose PostgresSQL instead, and also 
+these intermediary packages: FAST API for API Framework with Unicorn as server, SQLAlchemy 2.0 to access database, psycopg 3 or asyncpg for postgres drive, alembic to migrate schema,
+pydantic for basic data violation (this is one I really didn't need any recommendations on), and FASTAPI/passlib for authentication (but I'm not sure I'm going to concern too much with proper authentication for this project)
