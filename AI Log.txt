@@ -38,3 +38,19 @@ Notably, the SQLLite description seemed to imply it thought the SQL database wou
 about if the SQL database is a central database that stores all users info. From there, it chose PostgresSQL instead, and also 
 these intermediary packages: FAST API for API Framework with Unicorn as server, SQLAlchemy 2.0 to access database, psycopg 3 or asyncpg for postgres drive, alembic to migrate schema,
 pydantic for basic data violation (this is one I really didn't need any recommendations on), and FASTAPI/passlib for authentication (but I'm not sure I'm going to concern too much with proper authentication for this project)
+
+
+
+Entry 3:
+
+Date: 12/3
+Query: For a Kivy project in python, that involves an postgresSQL database, what android simulator/tester would work best for PC on windows to test the compilation of the app and testing it?
+
+Platform: Claude
+
+Output: More than just this, but they recommended the following:
+
+For compiling: USE WSL2(Ubuntu) because Bulldozer doesnt work on windows, Linux VM as backup
+
+For testing: Android Studio AVD, bluestacks as backup but it will probably be worse
+
