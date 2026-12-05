@@ -88,11 +88,13 @@ class Screen2(Screen):
 class LoginScreen(Screen):
 
     def to_page_2(self,  test):
-        print("pressed")
-        print(test)
-        #should, do parent just once, to get to screen manager
-        print(self.parent.screen_names)
-        screen2 = self.parent.get_screen("2")
+        # print("pressed")
+        # print(test)
+        # #should, do parent just once, to get to screen manager
+        # print(self.parent.screen_names)
+
+        screen2 = Screen2()
+        self.parent.add_widget(screen2)
         self.parent.switch_to(screen2)
 
     
@@ -120,9 +122,9 @@ class MyApp(App):
         sm = ScreenManager()
 
         screen1 = LoginScreen(name = "1")
-        screen2 = Screen2(name = "2")
+        #screen2 = Screen2(name = "2")
         sm.add_widget(screen1)
-        sm.add_widget(screen2)
+        #sm.add_widget(screen2)
 
 
         #sm.switch_to(screen1)
