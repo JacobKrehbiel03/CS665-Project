@@ -124,7 +124,7 @@ class SchedulesScreen(Screen):
         for schedule in schedules:
             button = Button(text = "Date :" + str(schedule.work_date) + "\n" + 
                             "Time:" + str(schedule.start_time) + " - " + str(schedule.end_time))
-            button.bind(on_press = lambda x: self.view_page(schedule.schedule_id))
+            button.bind(on_press = lambda x, schedule_id = schedule.schedule_id: self.view_page(schedule_id))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")

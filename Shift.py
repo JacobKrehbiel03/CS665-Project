@@ -113,7 +113,6 @@ class ShiftsScreen(Screen):
 
 
     def view_page(self, site, start_time_full):
-        print(self.company_name)
         shift_screen = ShiftScreen(self.engine, self.company_name, self.title, site, start_time_full)
         self.parent.switch_to(shift_screen)
 
@@ -139,7 +138,7 @@ class ShiftsScreen(Screen):
             button = Button(text = "Site: " + str(shift.site) + "\n"
                             "Start Time:" + str(shift.start_time) + "-" + str(shift.end_time) + "\n"
                             "People Required:  " + str(shift.people_required))
-            button.bind(on_press = lambda x: self.view_page(shift.site, shift.start_time))
+            button.bind(on_press = lambda x, site = shift.site, start_time = shift.start_time: self.view_page(site, start_time))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")

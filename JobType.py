@@ -133,7 +133,7 @@ class JobTypesScreen(Screen):
         for jobtype in jobtypes:
             button = Button(text = "Title :" + str(jobtype.job_title) + "\n" + 
                             "Pay Rate:" + str(jobtype.pay_rate))
-            button.bind(on_press = lambda x: self.view_page(jobtype.job_title))
+            button.bind(on_press = lambda x,title = jobtype.job_title: self.view_page(title))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")

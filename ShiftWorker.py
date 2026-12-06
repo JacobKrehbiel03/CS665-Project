@@ -26,18 +26,21 @@ class ShiftWorkerScreen(Screen):
             shiftworkers = Table("shiftworkers", MetaData(), autoload_with = self.engine)
 
             #really one one that can be updated fairly
-            update_com = update(shiftworkers).where(shiftworkers.c.company_name == self.name).where(shiftworkers.c.job_title == self.title).where(
-                shiftworkers.c.site == self.site.text).where(shiftworkers.c.start_time == self.start_time_full).values(
-                    people_required = int(self.people_required.text))
+            update_com = update(shiftworkers).where(shiftworkers.c.company_name == self.company_name,
+                                                    shiftworkers.c.job_title == self.job_title,
+                                                    shiftworkers.c.site == self.site,
+                                                    shiftworkers.c.start_time == self.start_time,
+                                                    shiftworkers.c.worker_id == self.worker_id).values(
+                                                    hours_worked = float(self.hours_worked.text), performance_rating = int(self.performance_rating.text))
             conn.execute(update_com)
 
-        shiftworker_screen = ShiftWorkerScreen(self.engine, self.name, self.title, self.site, self.start_time_full)
+        shiftworker_screen = ShiftWorkerScreen(self.engine, self.company_name, self.job_title, self.site, self.start_time)
         self.parent.switch_to(shiftworker_screen)
 
 
     def go_back(self, test):
 
-        jobtype_screen = ShiftWorkersFromShift(self.engine, self.name, self.title)
+        jobtype_screen = ShiftWorkersFromShift(self.engine, self.company_name, self.title)
         self.parent.switch_to(jobtype_screen)
 
 
@@ -49,7 +52,7 @@ class ShiftWorkerScreen(Screen):
         self.job_title = job_title
         self.site = site
         self.start_time = start_time
-        self.worker_id == worker_id
+        self.worker_id = worker_id
         with self.engine.begin() as conn:
         
             shiftworkers = Table("shiftworkers", MetaData(), autoload_with = self.engine)
@@ -61,7 +64,7 @@ class ShiftWorkerScreen(Screen):
             select_com = select_com.order_by(shiftworkers.c.start_time)
             
             shiftworkers = conn.execute(select_com)
-        shiftworker = shiftworker.first() #only get first
+        shiftworker = shiftworkers.first() #only get first
         layout = GridLayout()
         layout.cols = 2
         layout.rows = 7
@@ -93,7 +96,7 @@ class ShiftWorkersFromShift(Screen):
     def edit_performance(self, worker_id):
         
 
-        screen = ShiftWorkerScreen(self.engine, self.company_name, self.job_title, self.site, self.start_time, self.worker_id)
+        screen = ShiftWorkerScreen(self.engine, self.company_name, self.job_title, self.site, self.start_time, worker_id)
         self.parent.switch_to(screen)
 
 
@@ -118,7 +121,7 @@ class ShiftWorkersFromShift(Screen):
             
             shiftworkers = Table("shiftworkers", MetaData(), autoload_with = self.engine)
             workers = Table("workers", MetaData(), autoload_with = self.engine)
-            select_com = select(shiftworkers).where(shiftworkers.c.company_name == company_name,
+            select_com = select(shiftworkers,workers).where(shiftworkers.c.company_name == company_name,
                                                      shiftworkers.c.job_title == job_title,
                                                      shiftworkers.c.site == site,
                                                      shiftworkers.c.start_time == start_time)
@@ -132,12 +135,12 @@ class ShiftWorkersFromShift(Screen):
         layout.cols = 1
         layout.rows = shiftworkers.rowcount + 2
     
-        layout.add_widget(Label(text = "Shifts (Click to Sign Up)"))
+        layout.add_widget(Label(text = "Shift Workers (Click to Add/Edit Performance)"))
 
 
         for shiftworker in shiftworkers:
-            button = Button(text = "Worker: " + str(shiftworker.workers.first_name) + "" + shiftworker.workers.middle_name + " " + shiftworker.workers.last_name)
-            button.bind(on_press = lambda x: self.edit_performance(shiftworker.worker_id))
+            button = Button(text = "Worker: " + str(shiftworker.first_name) + "" + shiftworker.middle_name + " " + shiftworker.last_name)
+            button.bind(on_press = lambda x, worker_id = shiftworker.worker_id: self.edit_performance(worker_id))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")
@@ -199,11 +202,11 @@ class WorkerShiftsAccepted(Screen):
             #                                                        shifts.c.end_time.between(schedule_start, schedule_end)) for schedule_start, schedule_end in zip(schedules_start, schedules_end))))
             #also filter on not already having job
             shiftworkers = Table("shiftworkers", MetaData(), autoload_with = self.engine)
-            select_com = select_com.join(shiftworkers, and_(shifts.c.company_name == shiftworkers.c.company_name,
+            select_com = select_com.outerjoin(shiftworkers, and_(shifts.c.company_name == shiftworkers.c.company_name,
                                                             shifts.c.job_title == shiftworkers.c.job_title,
                                                             shifts.c.site == shiftworkers.c.site,                                               
                                                             shifts.c.start_time == shiftworkers.c.start_time)).where(
-                                                                shiftworkers.c.worker_id != self.worker_id)
+                                                                shiftworkers.c.worker_id == self.worker_id)
                                          
             select_com = select_com.order_by(shifts.c.start_time)
             
@@ -222,7 +225,8 @@ class WorkerShiftsAccepted(Screen):
                             "Site: " + str(shift.site) + "\n" +
                             "Start Time:" + str(shift.start_time) + "-" + str(shift.end_time) + "\n" +
                             "People Required:  " + str(shift.people_required))
-            #button.bind(on_press = lambda x: self.accept_job(shift.company_name, shift.job_title, shift.site, shift.start_time))
+            # button.bind(on_press = lambda x, c_name = shift.company_name, title = shift.job_title,
+            #             site = shift.site, start_time = shift.start_time: self.accept_job(c_name, title, site, start_time))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")
@@ -285,11 +289,11 @@ class WorkerShiftsAvailable(Screen):
             #                                                        shifts.c.end_time.between(schedule_start, schedule_end)) for schedule_start, schedule_end in zip(schedules_start, schedules_end))))
             #also filter on not already having job
             shiftworkers = Table("shiftworkers", MetaData(), autoload_with = self.engine)
-            select_com = select_com.join(shiftworkers, and_(shifts.c.company_name == shiftworkers.c.company_name,
+            select_com = select_com.outerjoin(shiftworkers, and_(shifts.c.company_name == shiftworkers.c.company_name,
                                                             shifts.c.job_title == shiftworkers.c.job_title,
                                                             shifts.c.site == shiftworkers.c.site,                                               
                                                             shifts.c.start_time == shiftworkers.c.start_time)).where(
-                                                                shiftworkers.c.worker_id != self.worker_id)
+                                                                or_(shiftworkers.c.worker_id != self.worker_id,shiftworkers.c.worker_id.is_(None)))
                                          
             select_com = select_com.order_by(shifts.c.start_time)
             
@@ -308,7 +312,8 @@ class WorkerShiftsAvailable(Screen):
                             "Site: " + str(shift.site) + "\n" +
                             "Start Time:" + str(shift.start_time) + "-" + str(shift.end_time) + "\n" +
                             "People Required:  " + str(shift.people_required))
-            button.bind(on_press = lambda x: self.accept_job(shift.company_name, shift.job_title, shift.site, shift.start_time))
+            button.bind(on_press = lambda x, c_name = shift.company_name, title = shift.job_title,
+                        site = shift.site, start_time = shift.start_time: self.accept_job(c_name, title, site, start_time))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")
