@@ -15,11 +15,23 @@ from kivy.uix.screenmanager import ScreenManager, Screen
 
 class WorkerScreen(Screen):
 
+    def try_edit(self, test):
+
+        #create the worker id, and then redirect
+
+        with self.engine.begin() as conn:
+            workers = Table("workers", MetaData(), autoload_with = self.engine)
+            update_com = update(workers).where(workers.c.worker_id==self.id).values(first_name = self.firstname.text, middle_name = self.middlename.text, last_name = self.lastname.text)
+            conn.execute(update_com)
+
+        worker_screen = WorkerScreen(self.engine, self.firstname.text)
+        self.parent.switch_to(worker_screen)
+
       
     def go_back(self, test):
 
         worker_screen = WorkerLoginScreen(self.engine)
-        self.engine.switch_to(worker_screen)
+        self.parent.switch_to(worker_screen)
 
 
 
@@ -30,10 +42,10 @@ class WorkerScreen(Screen):
 
         with self.engine.begin() as conn:
             workers = Table("workers", MetaData(), autoload_with = self.engine)
-            select_com = select(workers).where(workers.firstname == name)
+            select_com = select(workers).where(workers.c.first_name == name)
             worker = conn.execute(select_com)
-        worker = worker[0] #get first row, should always be one, but not certain
-        print(worker)
+        worker = worker.first() #only get first
+        self.id = worker.worker_id
         layout = GridLayout()
         layout.cols = 2
         layout.rows = 5
@@ -44,27 +56,26 @@ class WorkerScreen(Screen):
         layout.add_widget(Label(text = "First Name"))
 
 
-        self.firstname = TextInput(text = worker.firstname)
+        self.firstname = TextInput(text = worker.first_name)
         layout.add_widget(self.firstname)
 
 
         layout.add_widget(Label(text = "Middle Name"))
 
-        self.middlename = TextInput(text = worker.firstname)
+        self.middlename = TextInput(text = worker.middle_name)
         layout.add_widget(self.middlename)
 
 
         layout.add_widget(Label(text = "Last Name"))
 
-        self.lastname = TextInput(text = worker.lastname)
+        self.lastname = TextInput(text = worker.last_name)
         layout.add_widget(self.lastname)
 
  
 
         button_to_create = Button(text = "Edit account")
-        button_to_create.bind(on_press = self.try_create)
+        button_to_create.bind(on_press = self.try_edit)
         layout.add_widget(button_to_create)
-        self.add_widget(layout)
         button_to_back = Button(text = "Go Back")
         button_to_back.bind(on_press = self.go_back)
         layout.add_widget(button_to_back)
@@ -83,14 +94,14 @@ class WorkerCreateScreen(Screen):
             insert_com = insert(workers).values(first_name = self.firstname.text, middle_name = self.middlename.text, last_name = self.lastname.text)
             conn.execute(insert_com)
 
-        worker_screen = WorkerScreen(self.engine, self.firstname)
-        self.engine.switch_to(worker_screen)
+        worker_screen = WorkerScreen(self.engine, self.firstname.text)
+        self.parent.switch_to(worker_screen)
 
 
     def go_back(self, test):
 
         worker_screen = WorkerLoginScreen(self.engine)
-        self.engine.switch_to(worker_screen)
+        self.parent.switch_to(worker_screen)
 
 
 
