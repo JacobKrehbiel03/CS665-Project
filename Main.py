@@ -1,5 +1,7 @@
 import kivy
 from Worker import *
+import Worker
+import Company
 from Schedule import *
 from Company import *
 from sqlalchemy import *
@@ -23,11 +25,11 @@ class CompanyLoginScreen(Screen):
 
     def to_company_page(self, test):
         #may have to create, based on username
-        screen_company = CompanyScreen(self.engine, self.company_name.text)
+        screen_company = Company.CompanyScreen(self.engine, self.company_name.text)
         self.parent.switch_to(screen_company)
 
     def to_create_company(self, test):
-        screen_company = CompanyCreateScreen(self.engine)
+        screen_company = Company.CompanyCreateScreen(self.engine)
         self.parent.switch_to(screen_company)
 
     def __init__(self, engine, **kwargs):
@@ -57,11 +59,11 @@ class WorkerLoginScreen(Screen):
 
     def to_worker_page(self, test):
         #may have to create, based on username
-        screen_worker = WorkerScreen(self.engine, self.workername.text)
+        screen_worker = Worker.WorkerScreen(self.engine, self.workername.text)
         self.parent.switch_to(screen_worker)
 
     def to_create_worker(self, test):
-        screen_worker = WorkerCreateScreen(self.engine)
+        screen_worker = Worker.WorkerCreateScreen(self.engine)
         self.parent.switch_to(screen_worker)
 
     def __init__(self, engine, **kwargs):

@@ -2,6 +2,8 @@ from kivy.uix.screenmanager import ScreenManager, Screen
 from sqlalchemy import *
 from Main import *
 
+import JobType
+
 from datetime import datetime
 import time
 from datetime import time as convert_time
@@ -44,13 +46,13 @@ class CompanyScreen(Screen):
         self.parent.switch_to(company_screen)
 
 
-    def schedules(self, test):
-        schedules_screen = SchedulesScreen(self.engine, self.id, self.name)
-        self.parent.switch_to(schedules_screen)
+    def job_types(self, test):
+        job_types_screen = JobType.JobTypesScreen(self.engine, self.company_name.text)
+        self.parent.switch_to(job_types_screen)
 
-    def schedule_create(self, test):
-        schedules_screen = ScheduleCreateScreen(self.engine, self.id, self.name)
-        self.parent.switch_to(schedules_screen)
+    def job_type_create(self, test):
+        job_types_screen = JobType.JobTypeCreateScreen(self.engine, self.company_name.text)
+        self.parent.switch_to(job_types_screen)
 
 
     #note I understand, would make more sense to have username, but just doing this for now, for simplicity sake
@@ -100,9 +102,9 @@ class CompanyScreen(Screen):
         button_to_job_types = Button(text = "View Job Types")
         button_to_job_types.bind(on_press = self.job_types)
         layout.add_widget(button_to_job_types)
-        button_to_create_job_types = Button(text = "Create Schedule")
+        button_to_create_job_types = Button(text = "Create Job Type")
         button_to_create_job_types.bind(on_press = self.job_type_create)
-        layout.add_widget(button_to_create_job_type)
+        layout.add_widget(button_to_create_job_types)
         self.add_widget(layout)
         
 
@@ -151,7 +153,7 @@ class CompanyCreateScreen(Screen):
 
         layout.add_widget(Label(text = "Company Founded DD/MM/YYYY"))
 
-        self.company_founded = TextInput()
+        self.company_founded = TextInput(text = "DD/MM/YYYY")
         layout.add_widget(self.company_founded)
 
         layout.add_widget(Label(text = "Company Revenue (no $)"))
