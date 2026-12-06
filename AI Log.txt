@@ -68,3 +68,16 @@ Also provided an example of each.
 Purpose:  
 Kind of listed in query, but I saw the .exectute structure, and while I could do, seemed like it would not be most efficent.
 Option 2 provided with loading tables makes sense, and is what I will do.
+
+
+
+Entry 5:
+
+Date: 12/5
+Query:  Can you give full pipeline of taking my .py file using Kivy and turning into a form that can be used by Android Studio AVD to test the app? Ubuntu is the way planning to compile/package
+
+Platform: Claude
+Output: A list of instructions to do so.
+
+Purpose: While normally, I would like to read the documentation to figure out from the already given info, I am low on time, and this is not really the content part of the project, so I don't feel too bad using AI to make easier.
+I also conversed with it while troubleshooting the process.
