@@ -32,7 +32,7 @@ class CompanyScreen(Screen):
         with self.engine.begin() as conn:
             companies = Table("companies", MetaData(), autoload_with = self.engine)
             date = datetime.strptime(self.company_founded.text,"%d/%m/%Y").date()
-            update_com = update(companies).where(companies.c.company_name == self.name).values(company_name = self.company_name.text,
+            update_com = update(companies).where(companies.c.company_name == self.company_name).values(company_name = self.company_name.text,
                                                    company_founded = date, 
                                                    company_revenue = Decimal(self.company_revenue.text))
             conn.execute(update_com)
@@ -66,7 +66,7 @@ class CompanyScreen(Screen):
             select_com = select(companies).where(companies.c.company_name == name)
             company = conn.execute(select_com)
         company = company.first() #only get first
-        self.name = company.company_name
+        self.company_name = company.company_name
         layout = GridLayout()
         layout.cols = 2
         layout.rows = 6

@@ -2,7 +2,7 @@
 from kivy.uix.screenmanager import ScreenManager, Screen
 from sqlalchemy import *
 import JobType
-
+import ShiftWorker
 from datetime import datetime
 import time
 from datetime import time as convert_time
@@ -25,21 +25,22 @@ class ShiftScreen(Screen):
             shifts = Table("shifts", MetaData(), autoload_with = self.engine)
 
             #really one one that can be updated fairly
-            update_com = update(shifts).where(shifts.c.company_name == self.name).where(shifts.c.job_title == self.title).where(
+            update_com = update(shifts).where(shifts.c.company_name == self.company_name).where(shifts.c.job_title == self.title).where(
                 shifts.c.site == self.site.text).where(shifts.c.start_time == self.start_time_full).values(
                   people_required = int(self.people_required.text))
             conn.execute(update_com)
 
-        shift_screen = ShiftScreen(self.engine, self.name, self.title, self.site, self.start_time_full)
+        shift_screen = ShiftScreen(self.engine, self.company_name, self.title, self.site.text, self.start_time_full)
         self.parent.switch_to(shift_screen)
 
 
     def go_back(self, test):
-
-        jobtype_screen = JobType.JobTypeScreen(self.engine, self.name, self.title)
+        jobtype_screen = JobType.JobTypeScreen(self.engine, self.company_name, self.title)
         self.parent.switch_to(jobtype_screen)
 
-
+    def shift_workers(self, test):
+        screen = ShiftWorker.ShiftWorkersFromShift(self.engine, self.company_name, self.title, self.site.text, self.start_time_full)
+        self.parent.switch_to(screen)
 
     def __init__(self, engine, name, title, site, start_time, **kwargs):
         super(ShiftScreen, self).__init__(**kwargs)
@@ -51,12 +52,13 @@ class ShiftScreen(Screen):
             shift = conn.execute(select_com)
         shift = shift.first() #only get first
         layout = GridLayout()
-        self.name = name
+        
+        self.company_name = name
         self.title = title
         self.start_time_full = start_time
         layout.cols = 2
-        layout.rows = 7
-        layout.add_widget(Label(text = "Create shift available here"))
+        layout.rows = 8
+        layout.add_widget(Label(text = "View shift available here"))
 
         layout.add_widget(Label(text = "Input Below"))
 
@@ -93,30 +95,37 @@ class ShiftScreen(Screen):
         button_to_back = Button(text = "Go Back")
         button_to_back.bind(on_press = self.go_back)
         layout.add_widget(button_to_back)
+
+        button_to_shift_workers = Button(text = "View Shift Workers (and Edit Performance)")
+        button_to_shift_workers.bind(on_press = self.shift_workers)
+        layout.add_widget(button_to_shift_workers)
+
         self.add_widget(layout)
+
             
 class ShiftsScreen(Screen):
 
     def go_back(self, test):
 
-        jobtype_screen = JobType.JobTypeScreen(self.engine, self.name, self.title)
+        jobtype_screen = JobType.JobTypeScreen(self.engine, self.company_name, self.title)
         self.parent.switch_to(jobtype_screen)
 
 
 
     def view_page(self, site, start_time_full):
-        shift_screen = ShiftScreen(self.engine, self.name, self.title, site, start_time_full)
+        print(self.company_name)
+        shift_screen = ShiftScreen(self.engine, self.company_name, self.title, site, start_time_full)
         self.parent.switch_to(shift_screen)
 
 
     def __init__(self, engine, name, title, **kwargs):
         super(ShiftsScreen, self).__init__(**kwargs)
         self.engine = engine
-        self.name = name
+        self.company_name = name
         self.title = title
         with self.engine.begin() as conn:
             shifts = Table("shifts", MetaData(), autoload_with = self.engine)
-            select_com = select(shifts).where(shifts.c.company_name == self.name).where(shifts.c.job_title == title).order_by(shifts.c.start_time)
+            select_com = select(shifts).where(shifts.c.company_name == self.company_name).where(shifts.c.job_title == title).order_by(shifts.c.start_time)
             shifts = conn.execute(select_com)
         layout = GridLayout()
 
@@ -153,17 +162,17 @@ class ShiftCreateScreen(Screen):
             end_time = datetime.combine(date, end_time)
 
             insert_com = insert(shifts).values(
-                company_name = self.name, job_title = self.title, site = self.site.text, 
+                company_name = self.company_name, job_title = self.title, site = self.site.text, 
                    start_time = start_time, end_time = end_time, people_required = int(self.people_required.text))
             conn.execute(insert_com)
 
-        shift_screen = ShiftScreen(self.engine, self.name, self.title, self.site, start_time)
+        shift_screen = ShiftScreen(self.engine, self.company_name, self.title, self.site.text, start_time)
         self.parent.switch_to(shift_screen)
 
 
     def go_back(self, test):
 
-        jobtype_screen = JobType.JobTypeScreen(self.engine, self.name, self.title)
+        jobtype_screen = JobType.JobTypeScreen(self.engine, self.company_name, self.title)
         self.parent.switch_to(jobtype_screen)
 
 
@@ -172,7 +181,7 @@ class ShiftCreateScreen(Screen):
         super(ShiftCreateScreen, self).__init__(**kwargs)
         self.engine = engine
         layout = GridLayout()
-        self.name = name
+        self.company_name = name
         self.title = title
         layout.cols = 2
         layout.rows = 7

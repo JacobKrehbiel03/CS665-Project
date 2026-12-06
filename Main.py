@@ -144,7 +144,6 @@ class MyApp(App):
         sm = ScreenManager()
 
    
-        worker_schedules = Table("workerschedules", MetaData(), autoload_with = engine)
         screen1 = LoginScreen(engine, name = "1")
         sm.add_widget(screen1)
         sm.switch_to(screen1)

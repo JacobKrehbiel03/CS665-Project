@@ -3,7 +3,7 @@ from kivy.uix.screenmanager import ScreenManager, Screen
 from sqlalchemy import *
 import Schedule
 import Main
-
+import ShiftWorker
 from datetime import datetime
 import time
 from datetime import time as convert_time
@@ -18,7 +18,6 @@ from kivy.uix.textinput import TextInput
 
 
 from kivy.uix.screenmanager import ScreenManager, Screen
-
 
 
 class WorkerScreen(Screen):
@@ -42,13 +41,20 @@ class WorkerScreen(Screen):
         self.parent.switch_to(worker_screen)
 
     def schedules(self, test):
-        schedules_screen = Schedule.SchedulesScreen(self.engine, self.id, self.name)
+        schedules_screen = Schedule.SchedulesScreen(self.engine, self.id, self.worker_name)
         self.parent.switch_to(schedules_screen)
 
     def schedule_create(self, test):
-        schedules_screen = Schedule.ScheduleCreateScreen(self.engine, self.id, self.name)
+        schedules_screen = Schedule.ScheduleCreateScreen(self.engine, self.id, self.worker_name)
         self.parent.switch_to(schedules_screen)
 
+    def potential_shifts(self, test):
+        shifts_screen = ShiftWorker.WorkerShiftsAvailable(self.engine, self.id, self.worker_name)
+        self.parent.switch_to(shifts_screen)
+
+    def accepted_shifts(self, test):
+        shifts_screen = ShiftWorker.WorkerShiftsAccepted(self.engine, self.id, self.worker_name)
+        self.parent.switch_to(shifts_screen)
 
     #note I understand, would make more sense to have username, but just doing this for now, for simplicity sake
     def __init__(self, engine, name, **kwargs):
@@ -61,10 +67,10 @@ class WorkerScreen(Screen):
             worker = conn.execute(select_com)
         worker = worker.first() #only get first
         self.id = worker.worker_id
-        self.name = worker.first_name
+        self.worker_name = worker.first_name
         layout = GridLayout()
         layout.cols = 2
-        layout.rows = 6
+        layout.rows = 7
         layout.add_widget(Label(text = "Welcome"))
 
         layout.add_widget(Label(text = "Features"))
@@ -103,6 +109,13 @@ class WorkerScreen(Screen):
         button_to_create_schedule = Button(text = "Create Schedule")
         button_to_create_schedule.bind(on_press = self.schedule_create)
         layout.add_widget(button_to_create_schedule)
+
+        button_to_accepted_shifts = Button(text = "View Accepted Shifts")
+        button_to_accepted_shifts.bind(on_press = self.accepted_shifts)
+        layout.add_widget(button_to_accepted_shifts)
+        button_to_potential_shifts = Button(text = "View Potential Shifts (Sign Up?)")
+        button_to_potential_shifts.bind(on_press = self.potential_shifts)
+        layout.add_widget(button_to_potential_shifts)
         self.add_widget(layout)
         
 
@@ -167,5 +180,8 @@ class WorkerCreateScreen(Screen):
         button_to_back.bind(on_press = self.go_back)
         layout.add_widget(button_to_back)
         self.add_widget(layout)
+
+
+        
         
 

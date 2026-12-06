@@ -94,3 +94,20 @@ Output: Use datetime.combine(date, time) to get the combined
 Purpose: Already had code for Date, and Time from Schedule, but Shift uses DateTime, so I wanted to see if I could combine
 a date and time into a single object. Normally, I would look at results other than the gemini result, but I just saw the solution was
 one line so I sort of had to use the AI output just because I glanced the solution
+
+
+Entry 7:
+
+Date: 12/6
+
+Query: I have a date, and a time SQL variable. I want to treat them together as a datetime/timestamp for  aocmparison sake in SQLAlchemy, how would I do so using core expressions.
+
+Output: They listed multiple options, but I see them say that you can literally just do date + time to get a datetime/timestamp in postgres, so I shall be using that.
+
+Platform: Claude
+Purpose: Schedules has date (as date), start time and end time (as times), while Shift and shiftworker has Start/End time as (TimeStamp (so has both date and time)),
+I did this because shiftworker, I desired a business key, and date/time had to be a part of it, so combining them meant fewer variables,
+unfortunately I think this made this more annoying.
+
+For the sake of being able to compare the datetimes from schedules and timestamps from shifts, I wanted a way to turn
+the date + start_time into a single variable.

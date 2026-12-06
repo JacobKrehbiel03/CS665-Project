@@ -52,6 +52,7 @@ class JobTypeScreen(Screen):
 
     def __init__(self, engine, name,title, **kwargs):
         super(JobTypeScreen, self).__init__(**kwargs)
+
         self.engine = engine
         with self.engine.begin() as conn:
             jobtypes = Table("jobtypes", MetaData(), autoload_with = self.engine)

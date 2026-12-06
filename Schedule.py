@@ -34,13 +34,13 @@ class ScheduleScreen(Screen):
                   work_date = date, start_time = start_time, end_time = end_time)
             conn.execute(update_com)
 
-        schedule_screen = ScheduleScreen(self.engine, self.s_id, self.name)
+        schedule_screen = ScheduleScreen(self.engine, self.s_id, self.worker_name)
         self.parent.switch_to(schedule_screen)
 
 
     def go_back(self, test):
 
-        worker_screen = Worker.WorkerScreen(self.engine, self.name)
+        worker_screen = Worker.WorkerScreen(self.engine, self.worker_name)
         self.parent.switch_to(worker_screen)
 
 
@@ -55,7 +55,7 @@ class ScheduleScreen(Screen):
         schedule = schedule.first() #only get first
         layout = GridLayout()
         self.s_id = s_id
-        self.name = name
+        self.worker_name = name
         layout.cols = 2
         layout.rows = 5
         layout.add_widget(Label(text = "Create schedule available here"))
@@ -94,13 +94,13 @@ class SchedulesScreen(Screen):
 
     def go_back(self, test):
 
-        worker_screen = Worker.WorkerScreen(self.engine, self.name)
+        worker_screen = Worker.WorkerScreen(self.engine, self.worker_name)
         self.parent.switch_to(worker_screen)
 
 
 
     def view_page(self, s_id):
-        schedule_screen = ScheduleScreen(self.engine, s_id, self.name)
+        schedule_screen = ScheduleScreen(self.engine, s_id, self.worker_name)
         self.parent.switch_to(schedule_screen)
 
 
@@ -108,7 +108,7 @@ class SchedulesScreen(Screen):
         super(SchedulesScreen, self).__init__(**kwargs)
         self.engine = engine
         self.w_id = w_id
-        self.name = name
+        self.worker_name = name
         with self.engine.begin() as conn:
             schedules = Table("workerschedules", MetaData(), autoload_with = self.engine)
             select_com = select(schedules).where(schedules.c.worker_id == w_id).order_by(schedules.c.work_date)
@@ -148,13 +148,13 @@ class ScheduleCreateScreen(Screen):
                   work_date = date, start_time = start_time, end_time = end_time)
             conn.execute(insert_com)
 
-        worker_screen = Worker.WorkerScreen(self.engine, self.name)
+        worker_screen = Worker.WorkerScreen(self.engine, self.worker_name)
         self.parent.switch_to(worker_screen)
 
 
     def go_back(self, test):
 
-        worker_screen = Worker.WorkerScreen(self.engine, self.name)
+        worker_screen = Worker.WorkerScreen(self.engine, self.worker_name)
         self.parent.switch_to(worker_screen)
 
 
@@ -164,7 +164,7 @@ class ScheduleCreateScreen(Screen):
         self.engine = engine
         layout = GridLayout()
         self.w_id = w_id
-        self.name = name
+        self.worker_name = name
         layout.cols = 2
         layout.rows = 5
         layout.add_widget(Label(text = "Create schedule available here"))
