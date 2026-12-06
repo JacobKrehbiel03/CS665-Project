@@ -1,6 +1,7 @@
 import kivy
 from Worker import *
 from Schedule import *
+from Company import *
 from sqlalchemy import *
 
 from datetime import datetime
@@ -17,6 +18,38 @@ from kivy.uix.textinput import TextInput
 
 
 from kivy.uix.screenmanager import ScreenManager, Screen
+
+class CompanyLoginScreen(Screen):
+
+    def to_company_page(self, test):
+        #may have to create, based on username
+        screen_company = CompanyScreen(self.engine, self.company_name.text)
+        self.parent.switch_to(screen_company)
+
+    def to_create_company(self, test):
+        screen_company = CompanyCreateScreen(self.engine)
+        self.parent.switch_to(screen_company)
+
+    def __init__(self, engine, **kwargs):
+        super(CompanyLoginScreen, self).__init__(**kwargs)
+        self.engine = engine
+        layout = GridLayout()
+        layout.cols = 1
+        layout.rows = 4
+        layout.add_widget(Label(text = "Welcome to Company Log In \nInput your company name before and log in or create an account."))
+
+
+        self.company_name = TextInput()
+        layout.add_widget(self.company_name)
+
+        button_to_companies = Button(text = "Log in")
+        button_to_companies.bind(on_press = self.to_company_page)
+        layout.add_widget(button_to_companies)
+
+        button_to_create = Button(text = "Create a company account")
+        button_to_create.bind(on_press = self.to_create_company)
+        layout.add_widget(button_to_create)
+        self.add_widget(layout)
 
                 
 

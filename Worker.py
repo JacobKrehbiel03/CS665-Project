@@ -2,7 +2,7 @@
 from kivy.uix.screenmanager import ScreenManager, Screen
 from sqlalchemy import *
 from Schedule import *
-
+from Main import *
 
 from datetime import datetime
 import time
