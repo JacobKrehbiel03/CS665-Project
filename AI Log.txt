@@ -81,3 +81,16 @@ Output: A list of instructions to do so.
 
 Purpose: While normally, I would like to read the documentation to figure out from the already given info, I am low on time, and this is not really the content part of the project, so I don't feel too bad using AI to make easier.
 I also conversed with it while troubleshooting the process.
+
+
+Entry 6:
+
+Date: 12/5
+
+Query: (Google) turn a time + date into timestamp python
+
+Output: Use datetime.combine(date, time) to get the combined 
+
+Purpose: Already had code for Date, and Time from Schedule, but Shift uses DateTime, so I wanted to see if I could combine
+a date and time into a single object. Normally, I would look at results other than the gemini result, but I just saw the solution was
+one line so I sort of had to use the AI output just because I glanced the solution

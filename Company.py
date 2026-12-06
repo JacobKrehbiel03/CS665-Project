@@ -6,6 +6,7 @@ import JobType
 
 from datetime import datetime
 import time
+import Main
 from datetime import time as convert_time
 from kivy.app import App
 from kivy.app import Widget
@@ -42,7 +43,7 @@ class CompanyScreen(Screen):
       
     def go_back(self, test):
 
-        company_screen = CompanyLoginScreen(self.engine)
+        company_screen = Main.CompanyLoginScreen(self.engine)
         self.parent.switch_to(company_screen)
 
 
@@ -130,7 +131,7 @@ class CompanyCreateScreen(Screen):
 
     def go_back(self, test):
 
-        company_screen = CompanyLoginScreen(self.engine)
+        company_screen = Main.CompanyLoginScreen(self.engine)
         self.parent.switch_to(company_screen)
 
 

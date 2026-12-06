@@ -3,8 +3,10 @@ from kivy.uix.screenmanager import ScreenManager, Screen
 from sqlalchemy import *
 
 import Company
+import Shift
 from datetime import datetime
 import time
+
 from decimal import Decimal
 
 from datetime import time as convert_time
@@ -26,7 +28,7 @@ class JobTypeScreen(Screen):
 
         with self.engine.begin() as conn:
             jobtypes = Table("jobtypes", MetaData(), autoload_with = self.engine)
-            update_com = update(jobtypes).where(jobtypes.c.company_name == self.name).values(
+            update_com = update(jobtypes).where(jobtypes.c.company_name == self.company_name).where(jobtypes.c.job_title == self.title.text).values(
                    pay_rate = Decimal(self.pay_rate.text))
             conn.execute(update_com)
 
@@ -39,6 +41,13 @@ class JobTypeScreen(Screen):
         company_screen = Company.CompanyScreen(self.engine, self.company_name)
         self.parent.switch_to(company_screen)
 
+    def shifts(self, test):
+        shifts_screen = Shift.ShiftsScreen(self.engine, self.company_name, self.title.text)
+        self.parent.switch_to(shifts_screen)
+
+    def shift_create(self, test):
+        shifts_screen = Shift.ShiftCreateScreen(self.engine, self.company_name, self.title.text)
+        self.parent.switch_to(shifts_screen)
 
 
     def __init__(self, engine, name,title, **kwargs):
@@ -53,7 +62,7 @@ class JobTypeScreen(Screen):
         self.title = title
         self.company_name = name
         layout.cols = 2
-        layout.rows = 4
+        layout.rows = 5
         layout.add_widget(Label(text = "Create JobType available here"))
 
         layout.add_widget(Label(text = "Input Below"))
@@ -78,6 +87,16 @@ class JobTypeScreen(Screen):
         button_to_back = Button(text = "Go Back")
         button_to_back.bind(on_press = self.go_back)
         layout.add_widget(button_to_back)
+
+
+        button_to_shifts = Button(text = "View Shifts")
+        button_to_shifts.bind(on_press = self.shifts)
+        layout.add_widget(button_to_shifts)
+        button_to_create_shift = Button(text = "Create Shift")
+        button_to_create_shift.bind(on_press = self.shift_create)
+        layout.add_widget(button_to_create_shift)
+
+
         self.add_widget(layout)
             
 class JobTypesScreen(Screen):
@@ -100,7 +119,7 @@ class JobTypesScreen(Screen):
         self.company_name = name
         with self.engine.begin() as conn:
             jobtypes = Table("jobtypes", MetaData(), autoload_with = self.engine)
-            select_com = select(jobtypes).where(jobtypes.c.company_name == self.name).order_by(jobtypes.c.job_title)
+            select_com = select(jobtypes).where(jobtypes.c.company_name == self.company_name).order_by(jobtypes.c.job_title)
             jobtypes = conn.execute(select_com)
         layout = GridLayout()
 
@@ -113,7 +132,7 @@ class JobTypesScreen(Screen):
         for jobtype in jobtypes:
             button = Button(text = "Title :" + str(jobtype.job_title) + "\n" + 
                             "Pay Rate:" + str(jobtype.pay_rate))
-            button.bind(on_press = lambda x: self.view_page(jobtype.title))
+            button.bind(on_press = lambda x: self.view_page(jobtype.job_title))
             layout.add_widget(button)
 
         button_to_back = Button(text = "Go Back")

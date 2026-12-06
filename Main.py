@@ -32,12 +32,17 @@ class CompanyLoginScreen(Screen):
         screen_company = Company.CompanyCreateScreen(self.engine)
         self.parent.switch_to(screen_company)
 
+    def go_back(self, test):
+
+        screen_log_in = LoginScreen(self.engine)
+        self.parent.switch_to(screen_log_in)
+
     def __init__(self, engine, **kwargs):
         super(CompanyLoginScreen, self).__init__(**kwargs)
         self.engine = engine
         layout = GridLayout()
         layout.cols = 1
-        layout.rows = 4
+        layout.rows = 5
         layout.add_widget(Label(text = "Welcome to Company Log In \nInput your company name before and log in or create an account."))
 
 
@@ -51,6 +56,10 @@ class CompanyLoginScreen(Screen):
         button_to_create = Button(text = "Create a company account")
         button_to_create.bind(on_press = self.to_create_company)
         layout.add_widget(button_to_create)
+
+        button_back = Button(text = "Back to Main Screen")
+        button_back.bind(on_press = self.go_back)
+        layout.add_widget(button_back)
         self.add_widget(layout)
 
                 
@@ -66,12 +75,16 @@ class WorkerLoginScreen(Screen):
         screen_worker = Worker.WorkerCreateScreen(self.engine)
         self.parent.switch_to(screen_worker)
 
+    def go_back(self, test):
+
+        screen_log_in = LoginScreen(self.engine)
+        self.parent.switch_to(screen_log_in)
     def __init__(self, engine, **kwargs):
         super(WorkerLoginScreen, self).__init__(**kwargs)
         self.engine = engine
         layout = GridLayout()
         layout.cols = 1
-        layout.rows = 4
+        layout.rows = 5
         layout.add_widget(Label(text = "Welcome to Worker Log In \nInput your worker name before and log in or create an account."))
 
 
@@ -85,6 +98,10 @@ class WorkerLoginScreen(Screen):
         button_to_create = Button(text = "Create an account")
         button_to_create.bind(on_press = self.to_create_worker)
         layout.add_widget(button_to_create)
+
+        button_back = Button(text = "Back to Main Screen")
+        button_back.bind(on_press = self.go_back)
+        layout.add_widget(button_back)
         self.add_widget(layout)
 
 

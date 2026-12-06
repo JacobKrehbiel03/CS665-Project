@@ -2,7 +2,7 @@
 from kivy.uix.screenmanager import ScreenManager, Screen
 from sqlalchemy import *
 import Schedule
-from Main import *
+import Main
 
 from datetime import datetime
 import time
@@ -38,7 +38,7 @@ class WorkerScreen(Screen):
       
     def go_back(self, test):
 
-        worker_screen = WorkerLoginScreen(self.engine)
+        worker_screen = Main.WorkerLoginScreen(self.engine)
         self.parent.switch_to(worker_screen)
 
     def schedules(self, test):
@@ -125,7 +125,7 @@ class WorkerCreateScreen(Screen):
 
     def go_back(self, test):
 
-        worker_screen = WorkerLoginScreen(self.engine)
+        worker_screen = Main.WorkerLoginScreen(self.engine)
         self.parent.switch_to(worker_screen)
 
 
