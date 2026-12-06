@@ -53,4 +53,18 @@ Output: More than just this, but they recommended the following:
 For compiling: USE WSL2(Ubuntu) because Bulldozer doesnt work on windows, Linux VM as backup
 
 For testing: Android Studio AVD, bluestacks as backup but it will probably be worse
+Purpose: Wanted to identify this aspect quickly
 
+Entry 4:
+
+Date: 12/4
+Query: using SQL alchemy, with an engine already connected, what is the ideal way to send queries? I see the option to just use .execute(SQL query), but I imagine there are more efficent ways
+
+Platform: Claude
+Output: 
+Options recommended were just using execute with text, using "core expressions" where load in table as object, and can use simplified functions, or ORM
+Also provided an example of each.
+
+Purpose:  
+Kind of listed in query, but I saw the .exectute structure, and while I could do, seemed like it would not be most efficent.
+Option 2 provided with loading tables makes sense, and is what I will do.
