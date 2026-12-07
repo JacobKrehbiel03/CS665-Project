@@ -757,3 +757,7 @@ Another thing I will note that I found helpful is that SQLAlchemy's documentatio
 
 Note: In order to run app, you run Main.py
 
+Note: Look at ERD.png for the entity relationship diagram
+
+Note:  Kivy Test, Database.py were testing files to discover how certain things worked. App features was a proposed list of features to guide development.
+
