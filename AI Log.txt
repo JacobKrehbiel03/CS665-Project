@@ -80,7 +80,7 @@ Platform: Claude
 Output: A list of instructions to do so.
 
 Purpose: While normally, I would like to read the documentation to figure out from the already given info, I am low on time, and this is not really the content part of the project, so I don't feel too bad using AI to make easier.
-I also conversed with it while troubleshooting the process.
+I also conversed with it while troubleshooting the process. This ended up being very helpful to debug the layers/software.
 
 
 Entry 6:

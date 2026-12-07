@@ -40,7 +40,7 @@ class ShiftWorkerScreen(Screen):
 
     def go_back(self, test):
 
-        jobtype_screen = ShiftWorkersFromShift(self.engine, self.company_name, self.title)
+        jobtype_screen = ShiftWorkersFromShift(self.engine, self.company_name, self.job_title, self.site, self.start_time)
         self.parent.switch_to(jobtype_screen)
 
 
