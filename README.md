@@ -694,3 +694,15 @@ That is all of the requested details for check-in 2, as the Entity Role Diagram 
 Since, I did not do too much for app features/development, I made app features.txt that contains a thorough list of the features/user stories I want to have for the final app version to guide my development in the next month. 
 
 # Check in 3 entries:
+
+
+Discussion on validation/ui: In video
+
+Demo: In video
+
+Test case:
+
+As a company, creating a new job type, and then a new shift, then as a worker, create a schedule, then sign up for it
+
+I know multiple tests cases are mentioned, but the above is a long one, and the most complicated on database.
+

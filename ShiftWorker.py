@@ -34,7 +34,7 @@ class ShiftWorkerScreen(Screen):
                                                     hours_worked = float(self.hours_worked.text), performance_rating = int(self.performance_rating.text))
             conn.execute(update_com)
 
-        shiftworker_screen = ShiftWorkerScreen(self.engine, self.company_name, self.job_title, self.site, self.start_time)
+        shiftworker_screen = ShiftWorkerScreen(self.engine, self.company_name, self.job_title, self.site, self.start_time, self.worker_id)
         self.parent.switch_to(shiftworker_screen)
 
 

@@ -32,12 +32,12 @@ class CompanyScreen(Screen):
         with self.engine.begin() as conn:
             companies = Table("companies", MetaData(), autoload_with = self.engine)
             date = datetime.strptime(self.company_founded.text,"%d/%m/%Y").date()
-            update_com = update(companies).where(companies.c.company_name == self.company_name).values(company_name = self.company_name.text,
+            update_com = update(companies).where(companies.c.company_name == self.company_name.text).values(company_name = self.company_name.text,
                                                    company_founded = date, 
                                                    company_revenue = Decimal(self.company_revenue.text))
             conn.execute(update_com)
 
-        company_screen = CompanyScreen(self.engine, self.firstname.text)
+        company_screen = CompanyScreen(self.engine, self.company_name.text)
         self.parent.switch_to(company_screen)
 
       

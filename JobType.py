@@ -32,7 +32,7 @@ class JobTypeScreen(Screen):
                    pay_rate = Decimal(self.pay_rate.text))
             conn.execute(update_com)
 
-        jobtype_screen = JobTypeScreen(self.engine, self.s_id, self.company_name)
+        jobtype_screen = JobTypeScreen(self.engine, self.company_name, self.title)
         self.parent.switch_to(jobtype_screen)
 
 
