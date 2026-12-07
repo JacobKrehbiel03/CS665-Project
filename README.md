@@ -755,4 +755,5 @@ Print statements were about as helpful as normal for printing what is being inpu
 Another thing I will note that I found helpful is that SQLAlchemy's documentation often has the direct translation of how certain functions act when transformed to SQL which was helpful. And then based on that, I could look at PostGresSQL documentation of commands to interpret why something is occuring a certain way.
 
 
+Note: In order to run app, you run Main.py
 
