@@ -702,7 +702,57 @@ Demo: In video
 
 Test case:
 
-As a company, creating a new job type, and then a new shift, then as a worker, create a schedule, then sign up for it
+As a company, creating a new job type, and then a new shift, then as a worker, create a schedule, then sign up for it, then go back to company and give a performance rating
 
 I know multiple tests cases are mentioned, but the above is a long one, and the most complicated on database.
+
+If we were to define this as a set of test cases, they could be:
+
+1) Sign in as a company
+
+2) Create a new job type
+
+3) Edit a job type
+
+4) Create a shift for a job type
+
+5) Create a new worker
+
+6) Sign in as worker
+
+7) Create a new schedule
+
+8) Sign up for the shift (verify that now can't sign up again, and in list of shifts)
+
+9) Sign back in as company, and then give performance review of employee
+
+PLEASE NOTE:
+
+The demo (Demo Recording.mp4) and the apk are attached to the blackboard entry due to the file size limit.
+It is very important to at least see the video.
+
+
+Overcoming Abstraction:
+
+Mentioned in video, but short writing here.
+
+Main abstraction trouble from buildozer and getting into APK, but thats not really relevant to course so won't mention.
+
+Other large abstraction problem was dealing data types.
+
+Python obviously has its own set of similar, but not exactly the same set of datatypes as PostGresSQL, so identifying how
+
+A) SQL data types would get transformed to Python data types
+
+B) Python data types are eligible/desired to be cast as specific SQL data types
+
+I think the primary thing that was helpful was error messages, as they would often display at least something that indicated a type problem, and once you know its that problem, its much easier to start considering solutions.
+
+Documentation was somewhat helpful, but not entirely. 
+
+Print statements were about as helpful as normal for printing what is being input and output and their types.
+
+Another thing I will note that I found helpful is that SQLAlchemy's documentation often has the direct translation of how certain functions act when transformed to SQL which was helpful. And then based on that, I could look at PostGresSQL documentation of commands to interpret why something is occuring a certain way.
+
+
 
